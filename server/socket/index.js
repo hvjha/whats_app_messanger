@@ -107,6 +107,7 @@ io.on('connection',async(socket)=>{
 
         io.to(data?.sender).emit('message',getConversationMessage?.message || [])
         io.to(data?.receiver).emit('message',getConversationMessage?.message || [])
+        
 
         //send conversation
         const conversationSender = await getConversation(data?.sender)

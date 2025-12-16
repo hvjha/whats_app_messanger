@@ -98,11 +98,8 @@ const MessagePage = () => {
       }) 
       
       socketConnection.on('message',(data)=>{
-        console.log('message data',data)
         setAllMessage(data)
       })
-
-
     }
 },[socketConnection,params?.userId,user])
 
@@ -124,7 +121,7 @@ const MessagePage = () => {
       if(socketConnection){
         socketConnection.emit('new message',{
           sender : user?._id,
-          receiver : params.userId,
+          receiver : params?.userId,
           text : message.text,
           imageUrl : message.imageUrl,
           videoUrl : message.videoUrl,
@@ -174,7 +171,7 @@ const MessagePage = () => {
         {/***all message show here */}
         <div className='flex flex-col gap-2 py-2 mx-2' ref = {currentMessage}>
           {
-            allMessage.map((msg,index)=>{
+            allMessage?.map((msg,index)=>{
               return(
                 <div  className={` p-1 py-1 rounded w-fit max-w-[280px] md:max-w-sm lg:max-w-md ${user?._id === msg.msgByUserId ? "ml-auto bg-teal-100" : "bg-white"}`}>
                   <div className='w-full'>
