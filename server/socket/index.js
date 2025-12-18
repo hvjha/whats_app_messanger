@@ -10,8 +10,7 @@ const app = express()
 
 /***socket connection */
 const allowedOrigins = [
-  "http://localhost:3000",
-  "https://whats-app-messanger-1.onrender.com"
+  process.env.FRONTEND_URI
 ];
 const server = http.createServer(app)
 // const io = new Server(server,{

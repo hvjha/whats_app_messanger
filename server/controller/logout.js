@@ -1,10 +1,11 @@
 async function logout(req,res){
     try {
         const cookieOption = {
-            http:true,
-            secure:true
+            httpOnly:true,
+            secure:process.env.NODE_ENV ==='production',
+            sameSite:process.env.NODE_ENV ==='production' ? 'none' :'strict',
         }
-        return res.cookie('token','',cookieOption).status(200).json({
+        return res.clearCookie('token','',cookieOption).status(200).json({
             message:"sesson out",
             success:true
         })
