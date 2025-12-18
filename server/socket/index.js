@@ -9,13 +9,24 @@ const getConversation = require('../helper/getConversation')
 const app = express()
 
 /***socket connection */
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://whats-app-messanger-1.onrender.com"
+];
 const server = http.createServer(app)
-const io = new Server(server,{
-    cors:{
-        origin: process.env.FRONTEND_URI,
-        credentials: true
-    }
-})
+// const io = new Server(server,{
+//     cors:{
+//         origin: process.env.FRONTEND_URI,
+//         credentials: true
+//     }
+// })
+const io = new Server(server, {
+  cors: {
+    origin: allowedOrigins,
+    credentials: true
+  }
+});
+
 
 /***
  * socket running at http://localhost:8080/
